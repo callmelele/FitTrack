@@ -1,0 +1,311 @@
+﻿@model System.Data.DataTable
+@using System.Data
+
+@{
+    var user = Model.Rows.Count > 0 ? Model.Rows[0] : null;
+    var fornamn = user?["Förnamn"]?.ToString() ?? "";
+    var username = user?["Username"]?.ToString() ?? "";
+    var picture = user?["Picture"]?.ToString() ?? "dummy.png";
+    var psw = user?["PSW"]?.ToString() ?? "";
+}
+
+<div class="bp-container">
+    <div class="bp-profile-edit-container">
+        <div class="bp-profile-edit-card">
+            <div class="bp-profile-edit-header">
+                <h2>Edit Profile</h2>
+            </div>
+
+            <form asp-action="EditProfile" asp-controller="Home" method="post" enctype="multipart/form-data" class="bp-profile-edit-form">
+                <div class="bp-form-group">
+                    <label for="Förnamn" class="bp-form-label">First Name</label>
+                    <input type="text" id="Förnamn" name="Förnamn" value="@fornamn" class="bp-form-input" required />
+                </div>
+
+                <div class="bp-form-group">
+                    <label for="Username" class="bp-form-label">Username</label>
+                    <input type="text" id="Username" name="Username" value="@username" class="bp-form-input" required />
+                </div>
+
+                <div class="bp-form-group">
+                    <label for="PSW" class="bp-form-label">Password</label>
+                    <input type="password" id="PSW" name="PSW" value="@psw" class="bp-form-input" required />
+                </div>
+
+                <div class="bp-form-group">
+                    <label class="bp-form-label">Profile Picture</label>
+                    <div class="bp-picture-upload-container">
+                        <img src="~/Images/@picture" alt="Current Profile Picture" class="bp-profile-edit-picture" />
+                        <div class="bp-file-input-wrapper">
+                            <input type="file" id="Picture" name="Picture" class="bp-file-input" accept="image/*" />
+                            <label for="Picture" class="bp-file-input-label">
+                                Choose New Picture
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="bp-submit-button">
+                    Save Changes
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style> 
+    body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.bp-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.bp-app-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 2rem;
+    min-height: calc(100vh - 4rem);
+}
+
+.bp-theme-selector {
+    background-color: var(--bg-secondary);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    height: fit-content;
+}
+
+.bp-theme-selector-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.bp-theme-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--accent);
+}
+
+.bp-theme-selector h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.bp-theme-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.bp-theme-option {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+.bp-theme-option:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent);
+}
+
+.bp-theme-option.active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+.bp-theme-option-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.bp-theme-name {
+    font-weight: 500;
+}
+
+.bp-theme-description {
+    font-size: 0.875rem;
+    opacity: 0.8;
+}
+
+.bp-profile-edit-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.bp-profile-edit-card {
+    background-color: var(--bg-secondary);
+    border-radius: 0.75rem;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+}
+
+.bp-profile-edit-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.bp-profile-edit-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--accent);
+}
+
+.bp-profile-edit-header h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.bp-profile-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.bp-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.bp-form-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.bp-form-input {
+    width: 100%;
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    outline: none;
+    font-size: 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bp-form-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-hover);
+}
+
+.bp-form-input::placeholder {
+    color: var(--text-secondary);
+}
+
+.bp-picture-upload-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.bp-profile-edit-picture {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.bp-file-input-wrapper {
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+}
+
+.bp-file-input {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+}
+
+.bp-file-input-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    text-align: center;
+    justify-content: center;
+}
+
+.bp-file-input-label:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent);
+}
+
+.bp-upload-icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+.bp-submit-button {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.875rem 1rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin-top: 1rem;
+}
+
+.bp-submit-button:hover {
+    background-color: var(--accent-hover);
+}
+
+.bp-submit-button:active {
+    background-color: var(--accent-active);
+}
+
+.bp-submit-button:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--accent-hover);
+}
+
+
+    
+.bp-picture-upload-container {
+     flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+    
+    .bp-profile-edit-picture {
+        width: 100px;
+        height: 100px;
+    }
+}
+</style>

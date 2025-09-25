@@ -1,0 +1,53 @@
+﻿@model System.Data.DataTable
+@using System.Data
+
+<body>
+    <div class="container">
+        <div class="workout-card">
+            <div class="header">
+                <div class="title">
+                    <h1>Workout Planner</h1>
+                </div>
+
+                <div class="filter-buttons">
+                    <button class="filter-button active" data-group="all">All</button>
+                    <button class="filter-button" data-group="chest">Chest</button>
+                    <button class="filter-button" data-group="back">Back</button>
+                    <button class="filter-button" data-group="bicep">Bicep</button>
+                    <button class="filter-button" data-group="tricep">Tricep</button>
+                    <button class="filter-button" data-group="legs">Legs</button>
+                    <button class="filter-button" data-group="shoulders">Shoulders</button>
+                </div>
+            </div>
+
+            <vc:show-currentövningar cwoid="@ViewBag.CWOID"></vc:show-currentövningar>
+            <a href="@Url.Action("ExercisePlanner", "Home")">
+                <div class="action-buttons">
+                    <button type="submit" class="submit-button">Save</button>
+                </div>
+            </a>
+
+            <div id="övningar-container">
+                @await Component.InvokeAsync("GetÖvningar", new { muskelgrupp = "all", cwoid = ViewBag.CWOID })
+            </div>
+        </div>
+    </div>
+    <script type="module" src="scripts/workoutPlanner.ts"></script>
+
+    <script>
+    document.querySelectorAll('.filter-button').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.filter-button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const group = btn.getAttribute('data-group');
+            const cwoid = @ViewBag.CWOID;
+            fetch(`/Home/GetFilteredÖvningar?muskelgrupp=${group}&cwoid=${cwoid}`)
+                .then(response => response.text())
+                .then(html => {
+                document.getElementById('övningar-container').innerHTML = html;
+        });
+
+        });
+    });
+    </script>
+</body>

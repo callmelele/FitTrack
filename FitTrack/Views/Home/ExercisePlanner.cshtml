@@ -1,0 +1,35 @@
+﻿@model System.Data.DataTable
+
+<div class="create-container">
+    <div class="form-wrapper">
+        <div class="form-card">
+            <div class="header">
+                <div class="profile-section">
+                    <img class="profile-image" src="~/Images/@Context.Session.GetString("_Profilfoto")" alt="Profile Picture">
+                    <h2 class="header-title">My Workouts</h2>
+                </div>
+            </div>
+
+            <div class="workouts-list">
+                @for (int i = 0; i < Model.Rows.Count; i++)
+                {
+                    <div class="workout-item">
+
+                        <h3 class="workout-title">@Model.Rows[i]["woTitle"]</h3>
+                        <div class="workout-actions">
+                              
+                            <a href="@Url.Action("ViewWO","Home", new {id = Model.Rows[i]["CWOID"]})" class="submit-button">
+                                View Workout
+                            </a>
+                            <a href="@Url.Action("EditWO","Home", new {id = Model.Rows[i]["CWOID"]})" class="submit-button">
+                                Edit Workout
+                            </a>
+                            <a class="delete-button" href="@Url.Action("DeleteWO", "Home", new { id = Model.Rows[i]["CWOID"] })">Delete</a>
+
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

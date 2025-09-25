@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FitTrack</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Login.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Index.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Create.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/EditWO.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/BrowsePlans.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/ViewWorkout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Profile.css" asp-append-version="true" />
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="~/FitTrack.styles.css" asp-append-version="true" />
+</head>
+<body>
+
+    <main role="main" class="pb-3">
+        @RenderBody()
+    </main>
+
+    @{
+        var isLoggedIn = Context.Session.GetString("_InloggStatus") == "yes";
+    }
+
+    @if (isLoggedIn)
+    {
+        <nav class="bottom-nav">
+            <div class="bottom-nav-background">
+                <div class="bottom-nav-container">
+                    <a href="@Url.Action("BrowsePlans", "Home")" class="nav-item" data-tab="search">
+                        <div class="nav-icon">
+                            <i class='bx bx-search'></i>
+                        </div>
+                        <span class="nav-label">Search</span>
+                    </a>
+                    <a href="@Url.Action("HomePage", "Home")" class="nav-item active" data-tab="home">
+                        <div class="nav-icon">
+                            <i class='bx bx-home'></i>
+                        </div>
+                        <span class="nav-label">Home</span>
+                    </a>
+                    <a href="@Url.Action("ExercisePlanner", "Home")" class="nav-item" data-tab="workouts">
+                        <div class="nav-icon">
+                            <i class='bx bx-dumbbell'></i>
+                        </div>
+                        <span class="nav-label">Workouts</span>
+                    </a>
+                    <a href="@Url.Action("Settings", "Home")" class="nav-item" data-tab="settings">
+                        <div class="nav-icon">
+                            <i class='bx bx-cog'></i>
+                        </div>
+                        <span class="nav-label">Settings</span>
+                    </a>
+                    <a href="@Url.Action("Profile", "Home")" class="nav-item" data-tab="profile">
+                        <div class="nav-icon">
+                            <i class='bx bx-user'></i>
+                        </div>
+                        <span class="nav-label">Profile</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    }
+
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,81 @@
+﻿@model System.Data.DataTable
+
+<script>
+    var inloggStatus = "@ViewData["Inloggad"]";
+</script>
+
+<div class="HP-home-page">
+    <header class="HP-header">
+        <h1 class="HP-logo">FitTrack</h1>
+        <div class="HP-profile-section">
+            @if (Context.Session.GetString("_InloggStatus") != "yes")
+            {
+                <img class="HP-profile-image" src="~/Images/dummy.png" width="120" height="120" />
+            }
+            @if (Context.Session.GetString("_InloggStatus") == "yes")
+            {
+                <img class="HP-profile-image" src="~/Images/@Context.Session.GetString("_Profilfoto")" width="120" height="120" />
+            }
+            <i id="udjwa" class='bx bx-menu'></i>
+        </div>
+        
+    </header>
+
+
+    <div id="LoginTab" class="HP-menu-container">
+        <div class="HP-menu-dropdown">
+            <a href="@Url.Action("Settings","Home")" class="HP-menu-item">
+                <Settings class="icon-sm" />
+                <i class='bx bx-cog'>&nbsp;Settings</i>
+                
+            </a>
+            <a href="@Url.Action("Profile","Home")" class="HP-menu-item">
+                <User class="icon-sm" />
+                <i class='bx bx-user'>&nbsp;Account</i>
+            </a>
+            @* Maybe Add A Fovourites tab that can be added in the ViewWo *@
+            <a href="@Url.Action("ExercisePlanner","Home")" class="HP-menu-item">
+                <Dumbbell class="icon-sm" />
+                <i class='bx bx-dumbbell'>&nbsp;My&nbsp;Workouts</i>
+            </a>
+            <a href="@Url.Action("logOut","Home")" class="HP-menu-item logout">
+                <LogOut class="icon-sm" />
+                <i class='bx bx-log-out'>&nbsp;Log&nbsp;out</i>
+            </a>
+        </div>
+    </div>
+    
+    
+
+    <main class="HP-content-section">
+        <div class="HP-action-card">
+            <h3 class="HP-card-title">Create Workout Plan</h3>
+            <div class="HP-card-content">
+                <p class="HP-card-description">Design your perfect workout routine with our easy-to-use planner</p>
+                @if (Context.Session.GetString("_InloggStatus") != "yes")
+                {
+                    <a class="HP-action-button" href="@Url.Action("LogIn","Home")">
+                        <div class="">Create</div>
+                    </a>
+                }
+                @if (Context.Session.GetString("_InloggStatus") == "yes")
+                {
+                    <a class="HP-action-button" href="@Url.Action("CreateWo","Home")">
+                        <div class="">Create</div>
+                    </a>
+                }
+            </div>
+        </div>
+
+        <div class="HP-action-card">
+            <h3 class="HP-card-title">Find Workout Plan</h3>
+            <div class="HP-card-content">
+                <p class="HP-card-description">Discover new workout routines tailored to your fitness goals</p>
+                <a class="HP-action-button" href="@Url.Action("BrowsePlans", "Home")">
+                    Browse Plans
+                </a>
+            </div>
+        </div>
+    </main>
+</div>
+

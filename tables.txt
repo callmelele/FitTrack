@@ -1,0 +1,38 @@
+CREATE TABLE [dbo].[Pass] (
+    [CWOID]      INT             IDENTITY (1, 1) NOT NULL,
+    [woTitle]    NVARCHAR (40)   NULL,
+    [passfoto]   VARBINARY (MAX) NULL,
+    [PersonID]   INT             NULL,
+    [StartDatum] DATE            NULL,
+    PRIMARY KEY CLUSTERED ([CWOID] ASC)
+);
+
+CREATE TABLE [dbo].[Reps] (
+    [RepsID]       INT           IDENTITY (1, 1) NOT NULL,
+    [Repetitioner] NVARCHAR (20) NULL,
+    PRIMARY KEY CLUSTERED ([RepsID] ASC)
+);
+
+CREATE TABLE [dbo].[Users] (
+    [PersonID] INT           IDENTITY (1, 1) NOT NULL,
+    [Förnamn]  NVARCHAR (50) NULL,
+    [PSW]      NVARCHAR (50) NULL,
+    [Picture]  NVARCHAR (50) NULL,
+    [Username] NVARCHAR (50) NULL
+);
+
+CREATE TABLE [dbo].[Övningar] (
+    [ÖID]         INT            IDENTITY (1, 1) NOT NULL,
+    [Övningsnamn] NVARCHAR (20)  NULL,
+    [Övningsfoto] NVARCHAR (MAX) NULL,
+    [Beskrivning] NVARCHAR (120) NULL,
+    PRIMARY KEY CLUSTERED ([ÖID] ASC)
+);
+
+CREATE TABLE [dbo].[ÖvnPass] (
+    [ÖPID]   INT IDENTITY (1, 1) NOT NULL,
+    [ÖID]    INT NULL,
+    [CWOID]  INT NULL,
+    [RepsID] INT NULL,
+    PRIMARY KEY CLUSTERED ([ÖPID] ASC)
+);

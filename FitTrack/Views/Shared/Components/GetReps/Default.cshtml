@@ -1,0 +1,7 @@
+﻿@model System.Data.DataTable
+@using System.Data
+
+@foreach (DataRow row in Model.Rows)
+{
+    <option value="@row["RepsID"]">@row["Repetitioner"]</option>
+}

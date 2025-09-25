@@ -1,0 +1,81 @@
+﻿@model System.Data.DataTable
+@using System.Data
+
+<div class="bp-container">
+    <div class="bp-search-container">
+        <input type="text"
+               id="searchInput"
+               class="bp-search-input"
+               placeholder="Search by title, name or username..." />
+    </div>
+
+    <div id="resultsContainer" class="bp-workouts-grid">
+        @if (Model.Rows.Count == 0)
+        {
+            <p class="bp-no-results">No workouts found.</p>
+        }
+        else
+        {
+            @foreach (DataRow row in Model.Rows)
+            {
+                <div class="bp-workout-card">
+                    <img src="~/Images/@row["passfoto"]" class="bp-workout-image" />
+                    <div class="bp-workout-content">
+                        <div class="bp-profile-section">
+                            <img src="~/Images/@row["Picture"]" class="bp-profile-picture" />
+                            <div class="bp-profile-info">
+                                <h3>@row["woTitle"]</h3>
+                                <p>By: @row["Förnamn"] (@row["Username"])</p>
+                            </div>
+                        </div>
+                        <a href="@Url.Action("ViewWO", "Home", new { id = row["CWOID"] })"
+                           class="bp-submit-button">
+                            View Workout
+                        </a>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $("#searchInput").on("keyup", function () {
+            let value = $(this).val();
+            $.ajax({
+                url: "/Home/Search",
+                type: "GET",
+                data: { query: value },
+                success: function (data) {
+                    console.log(data); // Debug: check returned data
+                    let container = $("#resultsContainer");
+                    container.empty();
+
+                    if (data.length === 0) {
+                        container.append("<p class='bp-no-results'>No workouts found.</p>");
+                    }
+
+                    data.forEach(function (item) {
+                        container.append(`
+                            <div class="bp-workout-card">
+                                <img src="/Images/${item.passfoto}" class="bp-workout-image" />
+                                <div class="bp-workout-content">
+                                    <div class="bp-profile-section">
+                                        <img src="/Images/${item.picture}" class="bp-profile-picture" />
+                                        <div class="bp-profile-info">
+                                            <h3>${item.woTitle}</h3>
+                                            <p>By: ${item.fornamn} (${item.username})</p>
+                                        </div>
+                                    </div>
+                                    <a href="/Home/ViewWO/${item.cwoid}" class="bp-submit-button">View Workout</a>
+                                </div>
+                            </div>
+                        `);
+                    });
+                }
+            });
+        });
+    });
+</script>

@@ -1,0 +1,97 @@
+﻿@model System.Data.DataTable
+@using System.Data
+
+<div class="linked-exercises">
+    @if (Model.Rows.Count > 0)
+    {
+        @foreach (DataRow row in Model.Rows)
+        {
+            <form method="post" action="@Url.Action("UpdateRepsSets", "Home")">
+                <div class="dark-box">
+                    <h3 class="smaller-text">@row["Övningsnamn"]</h3>
+                    <input type="hidden" name="oid" value="@row["ÖID"]" />
+                    <input type="hidden" name="cwoid" value="@ViewBag.CWOID" />
+
+                    @await Component.InvokeAsync("ShowRepsSets", new { övningId = (int)row["ÖID"], cwoid = (int)ViewBag.CWOID })
+
+
+                </div>
+            </form>
+        }
+
+
+    }
+    else
+    {
+        <div class="selected-exercise-preview empty">
+            This Workout has no exercises.
+        </div>
+    }
+</div>
+
+
+@* <style>
+    .locked {
+        opacity: 0.5;
+        pointer-events: none;
+    }
+
+    .completed {
+        opacity: 0.8;
+    }
+</style>
+
+<script>
+    // TIMER FUNCTIONALITY
+    let timer = 0;
+    let interval = null;
+    const timerDisplay = document.getElementById('timerDisplay');
+    const toggleTimerBtn = document.getElementById('toggleTimerBtn');
+    const icon = document.getElementById('IconForPlay');
+
+    toggleTimerBtn.addEventListener('click', () => {
+        if (interval) {
+            clearInterval(interval);
+            interval = null;
+            icon.classList.remove('bx-pause');
+            icon.classList.add('bx-play');
+        } else {
+            interval = setInterval(() => {
+                timer++;
+                const mins = String(Math.floor(timer / 60)).padStart(2, '0');
+                const secs = String(timer % 60).padStart(2, '0');
+                timerDisplay.textContent = `${mins}:${secs}`;
+            }, 1000);
+            icon.classList.remove('bx-play');
+            icon.classList.add('bx-pause');
+        }
+    });
+
+    // EXERCISE LOCKING FUNCTIONALITY
+    const exerciseForms = document.querySelectorAll('.linked-exercises form');
+    exerciseForms.forEach((form, idx) => {
+        const box = form.querySelector('.dark-box');
+        const completeBtn = document.createElement('button');
+        completeBtn.type = 'button';
+        completeBtn.textContent = 'Mark Complete';
+        completeBtn.style.marginTop = '10px';
+        completeBtn.className = 'mark-complete-btn';
+
+        form.appendChild(completeBtn);
+
+        if (idx > 0) {
+            box.classList.add('locked');
+        }
+
+        completeBtn.addEventListener('click', () => {
+            box.classList.remove('locked');
+            box.classList.add('completed');
+            if (idx + 1 < exerciseForms.length) {
+                const nextBox = exerciseForms[idx + 1].querySelector('.dark-box');
+                nextBox.classList.remove('locked');
+            }
+        });
+    });
+</script>
+
+ *@

@@ -1,0 +1,22 @@
+﻿@model System.Data.DataTable
+@using System.Data
+
+<div class="exercise-list">
+    @if (Model.Rows.Count > 0)
+    {
+        @foreach (DataRow row in Model.Rows)
+        {
+            <form class="exercise-item" action="@Url.Action("InsertExercise", "Home")" method="post">
+                <input type="hidden" name="oid" value="@row["ÖID"]" />
+                <input type="hidden" name="cwoid" value="@ViewBag.CWOID" />
+                <button class="bg-text-ewo" type="submit">@row["Övningsnamn"]</button>
+            </form>
+        }
+    }
+    else
+    {
+        <div class="exercise-item empty">
+            No exercises found for this muscle group.
+        </div>
+    }
+</div>

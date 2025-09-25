@@ -1,0 +1,70 @@
+﻿@model System.Data.DataTable
+@using System.Data
+
+<script>
+    var inloggStatus = "@ViewData["Inloggad"]";
+</script>
+
+<div class="vw-workout-page">
+    <header class="vw-header">
+        <h1 class="vw-logo">FitTrack</h1>
+        <div class="vw-profile-section">
+            @if (Context.Session.GetString("_InloggStatus") != "yes")
+            {
+                <img class="vw-profile-image" src="~/Images/dummy.png" />
+            }
+            @if (Context.Session.GetString("_InloggStatus") == "yes")
+            {
+                <img class=" vw-profile-image" src="~/Images/@Context.Session.GetString("_Profilfoto")" alt="Profile">
+            }
+        </div>
+    </header>
+
+    <main class="vw-content-section">
+       
+
+        <div class="vw-exercise-list">
+            <div class="vw-exercise-grid">
+                @{
+                    int index = 1;
+                    foreach (DataRow row in Model.Rows)
+                    {
+                        if(index == 1)
+                        {
+                            <div class="vw-workout-header">
+                                <div class="vw-workout-info">
+                                    <h2 class="vw-workout-title">@row["woTitle"]</h2>
+                                    <div class="vw-workout-meta">
+                                        <span class="vw-meta-item">MuscleGroup: @row["muskelgrupp"]</span>
+                                        <span class="vw-meta-item">Date: @row["StartDatum"]</span>
+                                        <span class="vw-meta-item">Created by: @row["Username"]</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <h3>Exercises</h3>
+                        }
+                        <div class="vw-exercise-item">
+                            <div class="vw-exercise-number">@index</div>
+                            <div class="vw-exercise-details">
+                                <div class="vw-exercise-header">
+                                    <h4>@row["Övningsnamn"]</h4>
+                                    <button class="vw-info-button">ⓘ</button>
+                                </div>
+                                @await Component.InvokeAsync("ShowRepsSets", new { övningId = (int)row["ÖID"], cwoid = (int)row["CWOID"] })
+                            </div>
+                            <div id="info-@index" class="vw-info-popup">
+
+                            </div>
+                        </div>
+                        index++;
+                    }
+                }
+            </div>
+        </div>
+
+        <div class="vw-start-workout">
+            <a href="@Url.Action("StartWO", "Home", new {id = Model.Rows[0]["CWOID"]})" class="vw-action-button">Start Workout</a>
+            <p class="vw-start-hint">Click to begin tracking your workout</p>
+        </div>
+    </main>
+</div>

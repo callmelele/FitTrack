@@ -1,0 +1,44 @@
+﻿@model System.Data.DataTable
+@using System.Data
+
+<div class="linked-exercises">
+    @if (Model.Rows.Count > 0)
+    {
+        @foreach (DataRow row in Model.Rows)
+        {
+            <div class="purple-box">
+                <form method="post" action="@Url.Action("UpdateRepsSets", "Home")" style="display:inline;">
+                    <h3 class="smaller-text">@row["Övningsnamn"]</h3>
+                    <input type="hidden" name="oid" value="@row["ÖID"]" />
+                    <input type="hidden" name="cwoid" value="@ViewBag.CWOID" />
+
+                    <label for="RepsID">Reps:</label>
+                    <select class="optionss" name="RepsID">
+                        @await Component.InvokeAsync("GetReps")
+                    </select>
+
+                    <label for="SetsID">Sets:</label>
+                    <select class="optionss" name="SetsID">
+                        @await Component.InvokeAsync("GetSets")
+                    </select>
+
+                    <button class="conBtn" type="submit" class="submit-butto">Confirm</button>
+                    @await Component.InvokeAsync("ShowRepsSets", new { övningId = (int)row["ÖID"], cwoid = (int)ViewBag.CWOID })
+
+
+                </form>
+                <form method="post" action="@Url.Action("RemoveExerciseFromWorkout", "Home")" style="display:inline;">
+                    <input type="hidden" name="oid" value="@row["ÖID"]" />
+                    <input type="hidden" name="cwoid" value="@ViewBag.CWOID" />
+                    <button type="submit" class="remove-btn">Remove</button>
+                </form>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="selected-exercise-preview empty">
+            Select an exercise below
+        </div>
+    }
+</div>

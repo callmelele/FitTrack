@@ -1,0 +1,12 @@
+﻿@model System.Data.DataTable
+
+@for (int i = 0; i < Model.Rows.Count; i++)
+{
+<div class="Profile">
+    <div class="workoutImage">
+        <img src="~/Images/@Model.Rows[i]["passfoto"]" width="120" height="120" alt="Workout Image" />
+    </div>
+    <p>Workout Title: @Model.Rows[i]["woTitle"]</p>
+    <p><a href="@Url.Action("EditWO","Home", new {id = Model.Rows[i]["CWOID"]})">Edit</p>
+</div>
+}

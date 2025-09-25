@@ -1,0 +1,250 @@
+﻿@model System.Data.DataTable
+@using System.Data
+
+@{
+    if (Model.Rows.Count > 0)
+    {
+        var row = Model.Rows[0];
+    }
+}
+
+@if (Model.Rows.Count > 0)
+{
+    <div class="SW-container">
+        <div class="SW-header">
+            <h1>Active Workout</h1>
+            <div class="SW-timer">
+                <span id="timerIcon">⏱</span>
+                <span id="timerDisplay">00:00</span>
+            </div>
+        </div>
+        <div class="SW-exercise-box">
+            <div class="SW-exercise-header">
+                <h2 id="exerciseName">@Model.Rows[0]["woTitle"]</h2>
+                <button id="toggleTimerBtn" class="SW-timer-btn">
+                    <i id="IconForPlay" class='bx bx-play'></i>
+                </button>
+            </div>
+            <p class="vw-meta-item">MuscleGroup: @Model.Rows[0]["muskelgrupp"]</p>
+            <p class="vw-meta-item">Created: @Model.Rows[0]["StartDatum"]</p>
+        </div>
+
+        <vc:swövningar cwoid="@ViewBag.CWOID"></vc:swövningar>
+
+        <div class="SW-footer">
+            <button onclick="history.back()" id="prevBtn" class="SW-nav-btn1">Surrender</button>
+            <span id="exerciseCounter"></span>
+            <a href="@Url.Action("HomePage", "Home")">
+                <button id="nextBtn" class="SW-nav-btn2">Finished</button>
+            </a>
+        </div>
+    </div>
+}
+
+<script>
+    let timer = 0;
+    let isRunning = false;
+    let timerInterval;
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const timerDisplay = document.getElementById('timerDisplay');
+        const toggleTimerBtn = document.getElementById('toggleTimerBtn');
+        const playIcon = document.getElementById('IconForPlay');
+        const exerciseBoxes = document.querySelectorAll('.dark-box');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const exerciseCounter = document.getElementById('exerciseCounter');
+
+        let completedExercises = 0;
+        nextBtn.disabled = true;
+        updateExerciseCounter();
+
+        // Add complete button to each exercise box
+        exerciseBoxes.forEach((box, index) => {
+            const completeBtn = document.createElement('button');
+            completeBtn.type = 'button';
+            completeBtn.className = 'exercise-complete-btn';
+            completeBtn.innerHTML = '<i class="bx bx-lock"></i>';
+
+            if (index === 0) {
+                completeBtn.innerHTML = '<i class="bx bx-check"></i>';
+                completeBtn.classList.add('unlocked');
+            }
+
+            box.appendChild(completeBtn);
+
+            completeBtn.addEventListener('click', () => {
+                if ((box.classList.contains('unlocked') || index === 0) && !box.classList.contains('exercise-completed')) {
+                    box.classList.add('exercise-completed');
+                    completeBtn.classList.add('completed');
+                    completeBtn.innerHTML = '<i class="bx bx-check"></i>';
+                    completedExercises++;
+                    updateExerciseCounter();
+
+                    // Unlock next exercise
+                    if (index < exerciseBoxes.length - 1) {
+                        exerciseBoxes[index + 1].classList.add('unlocked');
+                        const nextCompleteBtn = exerciseBoxes[index + 1].querySelector('.exercise-complete-btn');
+                        nextCompleteBtn.classList.add('unlocked');
+                        nextCompleteBtn.innerHTML = '<i class="bx bx-check"></i>';
+                    }
+                }
+            });
+        });
+
+        // Timer functionality
+        toggleTimerBtn.addEventListener('click', () => {
+            isRunning = !isRunning;
+            playIcon.className = isRunning ? 'bx bx-pause' : 'bx bx-play';
+
+            if (isRunning) {
+                toggleTimerBtn.classList.add('active');
+                timerInterval = setInterval(updateTimer, 1000);
+            } else {
+                toggleTimerBtn.classList.remove('active');
+                clearInterval(timerInterval);
+            }
+        });
+
+        function updateTimer() {
+            timer++;
+            const minutes = Math.floor(timer / 60);
+            const seconds = timer % 60;
+            timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function updateExerciseCounter() {
+            exerciseCounter.textContent = `${completedExercises} / ${exerciseBoxes.length}`;
+
+            const allCompleted = completedExercises === exerciseBoxes.length &&
+                [...exerciseBoxes].every(box => box.classList.contains('exercise-completed'));
+
+            nextBtn.disabled = !allCompleted;
+        }
+
+        // Navigation buttons (optional visual navigation, not needed for counter logic)
+        nextBtn.addEventListener('click', () => {
+            const nextBox = exerciseBoxes[completedExercises];
+            if (nextBox && nextBox.classList.contains('unlocked')) {
+                nextBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (completedExercises > 0) {
+                const prevBox = exerciseBoxes[completedExercises - 1];
+                prevBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        });
+    });
+</script>
+
+<style>
+
+
+.SW-exercise-box {
+    background-color: #1f2937;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.SW-exercise-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+
+
+
+.dark-box {
+    background-color: #1f2937;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    min-width: 300px;
+    scroll-snap-align: start;
+    opacity: 0.5;
+    pointer-events: none;
+    transition: all 0.1s ease;
+    position: relative;
+}
+
+.dark-box.unlocked {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.dark-box:first-child {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.exercise-complete-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: none;
+    background-color: #374151;
+    color: #9ca3af;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: not-allowed;
+    transition: all 0.2s ease;
+}
+
+.exercise-complete-btn.unlocked {
+    background-color: #374151;
+    color: white;
+    cursor: pointer;
+}
+
+.exercise-complete-btn.completed {
+    background-color: #059669;
+    color: white;
+    cursor: default;
+}
+
+.exercise-complete-btn i {
+    font-size: 1rem;
+}
+
+.set-item {
+    background-color: #374151;
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    margin: 0.5rem 0;
+    cursor: pointer;
+    transition: all 0.2s;
+    opacity: 0.7;
+}
+
+.set-item.completed {
+    background-color: #065f46;
+    opacity: 1;
+}
+
+.set-item:not(.completed) + .set-item:not(.completed) {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.exercise-completed {
+    border-left: 4px solid #059669;
+}
+
+.SW-nav-btn2:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.SW-timer-btn.active {
+    background-color: #3b82f6; 
+}
+
+</style>

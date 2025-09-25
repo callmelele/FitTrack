@@ -1,0 +1,23 @@
+﻿<div class="Container">
+    <form id="registerForm" method="post" action="@Url.Action("Register", "Home")" enctype="multipart/form-data">
+        <h1>Register</h1>
+        <div class="input-box">
+            <input type="text" id="GMail" placeholder="Full Name" name="Förnamn">
+        </div>
+        <div class="input-box">
+            <input type="text" id="username" placeholder="Create Username" required name="Username">
+            <i class='bx bxs-user'></i>
+        </div>
+        <div class="input-box">
+            <input type="password" id="password" placeholder="Create Password" required name="Password">
+            <i class='bx bxs-lock-alt'></i>
+        </div>
+        <input type="file" id="file" name="file">
+
+        <button type="submit" value="Add User" class="btn">Register</button>
+
+        <div class="register-link">
+            <p>Have an account? <a href="@Url.Action("LogIn", "Home")">Log In</a></p>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,14 @@
+﻿@model System.Data.DataTable
+@using System.Data
+
+@if (Model.Rows.Count > 0)
+{
+    foreach (DataRow row in Model.Rows)
+    {
+        <p> @row["Repetitioner"] x @row["Sets"] </p>
+    }
+}
+else
+{
+    <p>0 x 0</p>
+}
